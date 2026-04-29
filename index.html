@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyRunners | Running Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- 全体の設定 --- */
+        :root {
+            --primary-color: #2b9eb3; /* 洗練されたブルー */
+            --sky-gradient: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+            --text-main: #333333;
+            --text-light: #ffffff;
+            --bg-light: #f8fbff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.4s ease, backdrop-filter 0.4s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.4s ease;
+        }
+
+        header.scrolled .logo {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease, color 0.4s ease;
+        }
+
+        header.scrolled .nav-links a {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- ヒーローセクション（演出メイン） --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: var(--sky-gradient);
+            overflow: hidden;
+        }
+
+        /* 動く雲の演出 */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog1.png') repeat-x;
+            background-size: cover;
+            opacity: 0.3;
+            animation: moveClouds 60s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveClouds {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .hero-content {
+            z-index: 10;
+            color: var(--text-light);
+            animation: fadeInUP 1.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* スクロールダウンの矢印 */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-down::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background-color: var(--text-light);
+            margin: 10px auto 0;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-15px) translateX(-50%); }
+            60% { transform: translateY(-7px) translateX(-50%); }
+        }
+
+        @keyframes fadeInUP {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- セクション共通 --- */
+        section {
+            padding: 120px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- スクロールフェードイン演出 --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- コンテンツ --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .cta-section {
+            background-color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            margin-bottom: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--sky-gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 10px 20px rgba(116, 235, 213, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(116, 235, 213, 0.4);
+        }
+
+        /* --- フッター --- */
+        footer {
+            background-color: #f0f5f9;
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <a href="#" class="logo">SkyRunners</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#join">Join</a></li>
+        </ul>
+    </header>
+
+    <div class="hero">
+        <div class="clouds"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">RUN WITH THE WIND</div>
+            <h1 class="hero-title">空の下で、<br>新しい自分に出会う。</h1>
+            <p class="hero-desc">初心者から上級者まで、風を感じて走る喜びを共有するクラブチーム</p>
+        </div>
+        <div class="scroll-down">SCROLL</div>
+    </div>
+
+    <section id="about" class="fade-in">
+        <h2 class="section-title">ABOUT US</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>SkyRunnersは、青空の下を心地よく駆け抜けることを目的に設立されたランニングクラブです。</p>
+                <p>タイムを追い求めるだけでなく、移り変わる季節や街の景色を楽しみながら、メンバー同士のコミュニケーションを大切にしています。</p>
+                <p>週末の朝ランニングを中心に、月に一度のイベントや、フルマラソンへの挑戦など、それぞれのペースに合わせた活動を行っています。</p>
+            </div>
+            <div class="image-placeholder">
+                [ メンバーが笑顔で走る写真 ]
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="fade-in">
+        <h2 class="section-title">SCHEDULE</h2>
+        <div class="about-grid" style="direction: rtl;">
+            <div class="about-text" style="direction: ltr;">
+                <p><strong>【Morning Run】</strong><br>毎週土曜日 8:00 AM - 10:00 AM<br>公園周辺の約5km〜10kmのコースを、おしゃべりしながらのんびりと走ります。</p>
+                <p><strong>【Night Track】</strong><br>毎週水曜日 19:30 PM - 21:00 PM<br>競技場を利用したインターバルトレーニングなど、少し心拍数を上げる練習を行います。</p>
+            </div>
+            <div class="image-placeholder" style="background: linear-gradient(135deg, #cfd9df, #e2ebf0);">
+                [ 朝焼けの中を走るシルエット写真 ]
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="fade-in">
+        <div class="cta-section">
+            <h2 class="section-title" style="margin-bottom: 20px;">JOIN THE TEAM</h2>
+            <p style="color: #666; margin-bottom: 10px;">私たちと一緒に、風を切って走りませんか？<br>まずは無料の体験参加からお待ちしております。</p>
+            <a href="#" class="btn">体験エントリーはこちら</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SkyRunners. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // スクロール時のヘッダーのスタイル変更
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // スクロール時のフェードイン演出 (Intersection Observer API)
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+</body>
+</html>
